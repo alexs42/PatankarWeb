@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════════════
+   Responsive Breakpoints
+   ═══════════════════════════════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .themes-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .opp-cards { grid-template-columns: 1fr; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  .hero { min-height: 70vh; }
+  .section { padding: 4rem 0; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav__links { display: none; }
+  .nav__links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg, rgba(255,255,255,0.98));
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem 2rem;
+    gap: 1rem;
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  .nav__hamburger { display: flex; }
+  .hero { min-height: 65vh; }
+  .hero__content { padding: 2rem 1.5rem; }
+  .hero__content h1 { font-size: 2rem; }
+  .themes-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .person-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .person-card__avatar {
+    width: 140px;
+    height: 140px;
+    min-width: 140px;
+    border-radius: 50%;
+  }
+  .section { padding: 3rem 0; }
+  .section--full { min-height: auto; padding: 3rem 0; }
+  .footer__inner { flex-direction: column; gap: 2rem; }
+  .news-item { flex-direction: column; gap: 0.5rem; }
+  .pub-filters { gap: 0.5rem; }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  .hero__tagline { font-size: 1rem; }
+  .team-card__avatar { width: 120px; height: 120px; }
+  .person-card__avatar { width: 120px; height: 120px; min-width: 120px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

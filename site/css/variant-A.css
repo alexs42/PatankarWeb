@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════════════════════
+   Variant A — Emerald Academic
+   Warm greens, serif elegance, classic academic feel
+   ═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Fonts */
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Colors */
+  --bg-primary: #F7F9F5;
+  --bg-alt: #EDF2E8;
+  --bg-dark: #0D1F12;
+  --text-primary: #1C2E1C;
+  --text-heading: #0D1F12;
+  --text-secondary: #4A6B4A;
+  --text-tertiary: #6B8A6B;
+  --text-on-dark: #D4E5D4;
+  --accent-primary: #1B6B3A;
+  --accent-hover: #145A2E;
+  --accent-on-dark: #5CB87A;
+  --accent-secondary: #B8860B;
+
+  /* Cards */
+  --card-bg: #FFFFFF;
+  --card-border: rgba(27,107,58,0.12);
+  --tag-bg: rgba(27,107,58,0.08);
+
+  /* Nav */
+  --nav-bg: rgba(247,249,245,0.95);
+  --nav-border: rgba(27,107,58,0.1);
+
+  /* Hero */
+  --hero-overlay: linear-gradient(135deg, rgba(13,31,18,0.8) 0%, rgba(27,107,58,0.4) 60%, rgba(13,31,18,0.6) 100%);
+
+  /* Footer */
+  --footer-bg: #0D1F12;
+  --footer-text: #8BAF8B;
+  --footer-heading: #D4E5D4;
+}
+
+/* Variant-specific overrides */
+.hero__tagline em { font-family: var(--font-heading); font-style: italic; color: #A8D5B8; }
+.theme-card { border-top: 3px solid var(--accent-primary); }
+.pub-year-header { border-color: var(--accent-secondary); }
+.nav__logo span { color: var(--accent-secondary); }

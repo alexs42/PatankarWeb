@@ -1,0 +1,48 @@
+/* ═══════════════════════════════════════════════════════════
+   Variant D — Cabinet of Curiosities
+   Rich charcoal, antique gold, scholarly and distinguished
+   ═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --bg-primary: #1C1A17;
+  --bg-alt: #262320;
+  --bg-dark: #0F0E0C;
+  --text-primary: #D4CFC6;
+  --text-heading: #F0EBE0;
+  --text-secondary: #A09888;
+  --text-tertiary: #7A7268;
+  --text-on-dark: #D4CFC6;
+  --accent-primary: #D4A853;
+  --accent-hover: #E0BC6A;
+  --accent-on-dark: #D4A853;
+  --accent-secondary: #C07040;
+
+  --card-bg: #262320;
+  --card-border: rgba(212,168,83,0.15);
+  --tag-bg: rgba(212,168,83,0.12);
+
+  --nav-bg: rgba(28,26,23,0.95);
+  --nav-border: rgba(212,168,83,0.1);
+
+  --hero-overlay: linear-gradient(135deg, rgba(15,14,12,0.85) 0%, rgba(212,168,83,0.15) 50%, rgba(15,14,12,0.75) 100%);
+
+  --footer-bg: #0F0E0C;
+  --footer-text: #7A7268;
+  --footer-heading: #D4CFC6;
+}
+
+.hero__tagline em { font-family: var(--font-heading); font-style: italic; color: #D4A853; }
+.theme-card { border: 1px solid rgba(212,168,83,0.2); }
+.theme-card:hover { box-shadow: 0 12px 40px rgba(212,168,83,0.1); }
+.nav__logo span { color: var(--accent-secondary); }
+a { color: #D4A853; }
+a:hover { color: #E0BC6A; }
+.pub-item__links a { background: rgba(212,168,83,0.15); color: #D4A853; }
+.hero__cta { background: linear-gradient(135deg, #D4A853, #B8922E); }
+.opp-card { border-top-color: #D4A853; }
+.section--alt { background: #262320; }

@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════
+   Variant C — Clinical Modern
+   Clean whites, UW cardinal red, professional and clinical
+   ═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --bg-primary: #FAFBFC;
+  --bg-alt: #F0F2F5;
+  --bg-dark: #1A1A2E;
+  --text-primary: #1F2937;
+  --text-heading: #111827;
+  --text-secondary: #4B5563;
+  --text-tertiary: #6B7280;
+  --text-on-dark: #E5E7EB;
+  --accent-primary: #C5050C;
+  --accent-hover: #9B0409;
+  --accent-on-dark: #F87171;
+  --accent-secondary: #0D47A1;
+
+  --card-bg: #FFFFFF;
+  --card-border: rgba(0,0,0,0.08);
+  --tag-bg: rgba(197,5,12,0.08);
+
+  --nav-bg: rgba(250,251,252,0.95);
+  --nav-border: rgba(0,0,0,0.06);
+
+  --hero-overlay: linear-gradient(135deg, rgba(26,26,46,0.8) 0%, rgba(197,5,12,0.3) 50%, rgba(26,26,46,0.7) 100%);
+
+  --footer-bg: #1A1A2E;
+  --footer-text: #9CA3AF;
+  --footer-heading: #E5E7EB;
+}
+
+.hero__tagline em { font-family: var(--font-heading); font-style: italic; color: #FCA5A5; }
+.theme-card { border-top: 3px solid var(--accent-primary); }
+.nav__logo span { color: var(--accent-secondary); }
+.section-label { color: var(--accent-secondary); }
+.pub-year-header { border-color: var(--accent-primary); }
+.opp-card { border-top-color: var(--accent-secondary); }
