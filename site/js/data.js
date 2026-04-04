@@ -192,7 +192,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "41286323",
-      "doi": "10.1136/ijgc-2018-000071",
+      "doi": "10.1038/s41598-025-25704-y",
       "year": 2025,
       "title": "Atovaquone-induced oxidative stress activates the pentose phosphate pathway and Immunogenic cell death in ovarian cancer.",
       "authors": "Betancourt Ponce M, Boonpattrawong N, Fagan AJ, Newton M, Patankar M, Barroilhet L",
@@ -210,7 +210,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "40145795",
-      "doi": "10.1126/sciadv.aay9919",
+      "doi": "10.1021/acsnano.5c00624",
       "year": 2025,
       "title": "High-Precision Biochemical Sensing with Resonant Monocrystalline Plasmonic Ag Microcubes in the Mid-Infrared Spectrum.",
       "authors": "Beisenova A, Adi W, Kang S, Germanson KB, Nam S, Rosas S, Biswas SK, Patankar MS, Jeon SJ, Yesilkoy F",
@@ -219,7 +219,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "39375760",
-      "doi": "10.1021/acs.jcim.3c00912",
+      "doi": "10.1186/s13321-024-00906-0",
       "year": 2024,
       "title": "Data mining of PubChem bioassay records reveals diverse OXPHOS inhibitory chemotypes as potential therapeutic agents against ovarian cancer.",
       "authors": "Sharma S, Feng L, Boonpattrawong N, Kapur A, Barroilhet L, Patankar MS, Ericksen SS",
@@ -228,7 +228,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "39177265",
-      "doi": "10.1016/j.ab.2020.113680",
+      "doi": "10.1039/d4ay01172d",
       "year": 2024,
       "title": "Immunoaffinity-free chromatographic purification of ovarian cancer biomarker CA125 (MUC16) from blood serum enables mass spectrometry characterization.",
       "authors": "Schuster-Little N, Sokolovsky AD, Gentry A, Saraf A, Etzel MR, Patankar MS, Whelan RJ",
@@ -237,16 +237,16 @@ var LAB_DATA = {
     },
     {
       "pmid": "38726371",
-      "doi": "10.1073/pnas.1221740110",
+      "doi": "10.1016/j.isci.2024.109775",
       "year": 2024,
-      "title": "Human CD4",
+      "title": "Human CD4 memory phenotype T cells use mitochondrial metabolism to generate sensitive IFN-\u03b3 responses.",
       "authors": "Bharadwaj NS, Zumwalde NA, Kapur A, Patankar M, Gumperz JE",
       "journal": "iScience 27(5):109775",
       "theme": ""
     },
     {
       "pmid": "38672642",
-      "doi": "10.1038/onc.2016.455",
+      "doi": "10.3390/cancers16081560",
       "year": 2024,
       "title": "A Perspective Review: Analyzing Collagen Alterations in Ovarian Cancer by High-Resolution Optical Microscopy.",
       "authors": "Gant KL, Patankar MS, Campagnola PJ",
@@ -264,7 +264,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "38001717",
-      "doi": "10.1186/s13059-014-0560-6",
+      "doi": "10.3390/cancers15225457",
       "year": 2023,
       "title": "Potential Tumor Suppressor Role of Polo-like Kinase 5 in Cancer.",
       "authors": "Su S, Ndiaye MA, Guzmán-Pérez G, Baus RM, Huang W, Patankar MS, Ahmad N",
@@ -275,14 +275,14 @@ var LAB_DATA = {
       "pmid": "37982459",
       "doi": "10.1021/acs.analchem.3c03342",
       "year": 2023,
-      "title": "6-Plex",
+      "title": "6-PlexSUGAR Isobaric-Labeling Guide Fingerprint Embedding for Glycomics Analysis.",
       "authors": "Ma M, Li M, Zhu Y, Zhao Y, Wu F, Wang Z, Feng Y, Chiang HY, Patankar MS, Chang C, Li L",
       "journal": "Analytical chemistry 95(48):17637-17645",
       "theme": ""
     },
     {
       "pmid": "37490805",
-      "doi": "10.2967/jnumed.121.262751",
+      "doi": "10.1016/j.nucmedbio.2023.108368",
       "year": 2023,
       "title": "Preclinical studies of a PARP targeted, Meitner-Auger emitting, theranostic radiopharmaceutical for metastatic ovarian cancer.",
       "authors": "Hoffman SLV, Mixdorf JC, Kwon O, Johnson TR, Makvandi M, Lee H, Aluicio-Sarduy E, Barnhart TE, Jeffery JJ, Patankar MS, Engle JW, Bednarz BP, Ellison PA",
@@ -300,9 +300,9 @@ var LAB_DATA = {
     },
     {
       "pmid": "36717462",
-      "doi": "10.1161/01.CIR.90.4.1899",
+      "doi": "10.1007/s43032-023-01164-5",
       "year": 2023,
-      "title": "Mononuclear Cells Negatively Regulate Endothelial Ca",
+      "title": "Mononuclear Cells Negatively Regulate Endothelial Ca2+ Signaling.",
       "authors": "Rengarajan A, Austin JL, Stanic AK, Patankar MS, Boeldt DS",
       "journal": "Reproductive sciences (Thousand Oaks, Calif.) 30(7):2292-2301",
       "theme": ""
@@ -318,7 +318,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "35565426",
-      "doi": "10.1158/0008-5472.CAN-18-2723",
+      "doi": "10.3390/cancers14092297",
       "year": 2022,
       "title": "Atovaquone: An Inhibitor of Oxidative Phosphorylation as Studied in Gynecologic Cancers.",
       "authors": "Kapur A, Mehta P, Simmons AD, Ericksen SS, Mehta G, Palecek SP, Felder M, Stenerson Z, Nayak A, Dominguez JMA, Patankar M, Barroilhet LM",
@@ -336,7 +336,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "35219339",
-      "doi": "10.1309/AJCP88JYLRCSRXPP",
+      "doi": "10.1186/s13048-022-00957-7",
       "year": 2022,
       "title": "Application of a novel microscopic technique for quantifying CA125 binding to circulating mononuclear cells in longitudinal specimens during treatment for ovarian cancer.",
       "authors": "Lakatos K, González G, Hoballah J, Brooker J, Jeong S, Evans C, Krauledat P, Hansen WP, Elias KM, Patankar M, Fülöp V, Konstantinopoulos PA, Cramer DW",
@@ -345,7 +345,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "34918286",
-      "doi": "10.1002/cyto.a.22478",
+      "doi": "10.1007/978-1-0716-1956-8_3",
       "year": 2022,
       "title": "Multiparameter Flow Cytometry for Detailed Characterization of Peritoneal Immune Cells from Patients with Ovarian Cancer.",
       "authors": "Vazquez J, Sheerar D, Stanic AK, Patankar MS",
@@ -354,7 +354,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "34439084",
-      "doi": "10.1093/nar/29.9.e45",
+      "doi": "10.3390/cancers13163931",
       "year": 2021,
       "title": "The Natural Product β-Escin Targets Cancer and Stromal Cells of the Tumor Microenvironment to Inhibit Ovarian Cancer Metastasis.",
       "authors": "Kenny HA, Hart PC, Kordylewicz K, Lal M, Shen M, Kara B, Chen YJ, Grassl N, Alharbi Y, Pattnaik BR, Watters KM, Patankar MS, Ferrer M, Lengyel E",
@@ -363,7 +363,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "34199725",
-      "doi": "10.1016/j.neuron.2015.12.009",
+      "doi": "10.3390/cancers13112794",
       "year": 2021,
       "title": "Evaluation of Collagen Alterations in Early Precursor Lesions of High Grade Serous Ovarian Cancer by Second Harmonic Generation Microscopy and Mass Spectrometry.",
       "authors": "Gant KL, Jambor AN, Li Z, Rentchler EC, Weisman P, Li L, Patankar MS, Campagnola PJ",
@@ -381,7 +381,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "33922973",
-      "doi": "10.1158/1940-6207.CAPR-10-0402",
+      "doi": "10.3390/cancers13092072",
       "year": 2021,
       "title": "Characterization of Cell-Bound CA125 on Immune Cell Subtypes of Ovarian Cancer Patients Using a Novel Imaging Platform.",
       "authors": "González G, Lakatos K, Hoballah J, Fritz-Klaus R, Al-Johani L, Brooker J, Jeong S, Evans CL, Krauledat P, Cramer DW, Hoffman RA, Hansen WP, Patankar MS",
@@ -390,7 +390,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "33141132",
-      "doi": "10.1073/pnas.1813020116",
+      "doi": "10.1039/d0an01701a",
       "year": 2021,
       "title": "Affinity-free enrichment and mass spectrometry analysis of the ovarian cancer biomarker CA125 (MUC16) from patient-derived ascites.",
       "authors": "Schuster-Little N, Fritz-Klaus R, Etzel M, Patankar N, Javeri S, Patankar MS, Whelan RJ",
@@ -399,7 +399,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "33177587",
-      "doi": "10.1096/fj.07-8369com",
+      "doi": "10.1038/s41598-020-76342-5",
       "year": 2020,
       "title": "Oxidative stress induced by the anti-cancer agents, plumbagin, and atovaquone, inhibits ion transport through Na",
       "authors": "Alharbi Y, Kapur A, Felder M, Barroilhet L, Pattnaik BR, Patankar MS",
@@ -408,7 +408,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "32865977",
-      "doi": "10.1016/j.addr.2015.11.001",
+      "doi": "10.1021/acs.analchem.0c02704",
       "year": 2020,
       "title": "On-Tissue Derivatization with Girard's Reagent P Enhances N-Glycan Signals for Formalin-Fixed Paraffin-Embedded Tissue Sections in MALDI Mass Spectrometry Imaging.",
       "authors": "Zhang H, Shi X, Vu NQ, Li G, Li Z, Shi Y, Li M, Wang B, Welham NV, Patankar MS, Weisman P, Li L",
@@ -435,7 +435,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "32481580",
-      "doi": "10.1186/1741-7015-4-38",
+      "doi": "10.3390/cancers12061390",
       "year": 2020,
       "title": "Role of Collagen Fiber Morphology on Ovarian Cancer Cell Migration Using Image-Based Models of the Extracellular Matrix.",
       "authors": "Alkmin S, Brodziski R, Simon H, Hinton D, Goldsmith RH, Patankar M, Campagnola PJ",
@@ -444,7 +444,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "31744173",
-      "doi": "10.1364/BOE.4.001991",
+      "doi": "10.3390/cancers11111805",
       "year": 2019,
       "title": "Imaging Collagen Alterations in STICs and High Grade Ovarian Cancers in the Fallopian Tubes by Second Harmonic Generation Microscopy.",
       "authors": "Rentchler EC, Gant KL, Drapkin R, Patankar M, J Campagnola P",
@@ -471,7 +471,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "31482269",
-      "doi": "10.1016/j.stem.2007.08.014",
+      "doi": "10.1007/s12015-019-09911-5",
       "year": 2019,
       "title": "PTTG1: a Unique Regulator of Stem/Cancer Stem Cells in the Ovary and Ovarian Cancer.",
       "authors": "Parte S, Virant-Klun I, Patankar M, Batra SK, Straughn A, Kakar SS",
@@ -480,16 +480,16 @@ var LAB_DATA = {
     },
     {
       "pmid": "31391478",
-      "doi": "10.1038/s41419-017-0068-6",
+      "doi": "10.1038/s41598-019-47261-x",
       "year": 2019,
-      "title": "Plumbagin-induced oxidative stress leads to inhibition of Na",
+      "title": "Plumbagin-induced oxidative stress leads to inhibition of Na(+)/K(+)-ATPase (NKA) in canine cancer cells.",
       "authors": "Alharbi Y, Kapur A, Felder M, Barroilhet L, Stein T, Pattnaik BR, Patankar MS",
       "journal": "Scientific reports 9(1):11471",
       "theme": "Drug Repurposing"
     },
     {
       "pmid": "30723584",
-      "doi": "10.1093/protein/gzt045",
+      "doi": "10.1080/2162402X.2018.1553477",
       "year": 2019,
       "title": "Evaluating natural killer cell cytotoxicity against solid tumors using a microfluidic model.",
       "authors": "Ayuso JM, Truttschel R, Gong MM, Humayun M, Virumbrales-Munoz M, Vitek R, Felder M, Gillies SD, Sondel P, Wisinski KB, Patankar M, Beebe DJ, Skala MC",
@@ -507,7 +507,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "30231564",
-      "doi": "10.1016/S0890-8508(03)00006-9",
+      "doi": "10.3390/cancers10090337",
       "year": 2018,
       "title": "Oxidative Phosphorylation: A Target for Novel Therapeutic Strategies Against Ovarian Cancer.",
       "authors": "Nayak AP, Kapur A, Barroilhet L, Patankar MS",
@@ -516,7 +516,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "29900704",
-      "doi": "10.1016/j.optcom.2007.10.040",
+      "doi": "10.1117/1.JBO.23.6.066501",
       "year": 2018,
       "title": "Polarization-resolved second harmonic generation imaging of human ovarian cancer.",
       "authors": "Campbell KR, Chaudhary R, Handel JM, Patankar MS, Campagnola PJ",
@@ -534,7 +534,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "29348410",
-      "doi": "10.1073/pnas.0708425104",
+      "doi": "10.1038/s41598-018-19261-w",
       "year": 2018,
       "title": "Oxidative stress via inhibition of the mitochondrial electron transport and Nrf-2-mediated anti-oxidative response regulate the cytotoxic activity of plumbagin.",
       "authors": "Kapur A, Beres T, Rathi K, Nayak AP, Czarnecki A, Felder M, Gillette A, Ericksen SS, Sampene E, Skala MC, Barroilhet L, Patankar MS",
@@ -543,7 +543,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "29324748",
-      "doi": "10.1002/ijc.21368",
+      "doi": "10.1371/journal.pone.0189524",
       "year": 2018,
       "title": "Trans10,cis12 conjugated linoleic acid inhibits proliferation and migration of ovarian cancer cells by inducing ER stress, autophagy, and modulation of Src.",
       "authors": "Shahzad MMK, Felder M, Ludwig K, Van Galder HR, Anderson ML, Kim J, Cook ME, Kapur AK, Patankar MS",
@@ -552,7 +552,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "28166758",
-      "doi": "10.1117/1.2799538",
+      "doi": "10.1186/s12885-017-3090-2",
       "year": 2017,
       "title": "Stromal alterations in ovarian cancers via wavelength dependent Second Harmonic Generation microscopy and optical scattering.",
       "authors": "Tilbury KB, Campbell KR, Eliceiri KW, Salih SM, Patankar M, Campagnola PJ",
@@ -561,7 +561,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "27888810",
-      "doi": "10.5395/rde.2015.40.2.172",
+      "doi": "10.18632/oncotarget.13474",
       "year": 2016,
       "title": "M2 macrophages induce ovarian cancer cell proliferation via a heparin binding epidermal growth factor/matrix metalloproteinase 9 intercellular feedback loop.",
       "authors": "Carroll MJ, Kapur A, Felder M, Patankar MS, Kreeger PK",
@@ -570,7 +570,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "27767180",
-      "doi": "10.1200/JCO.2006.07.9970",
+      "doi": "10.1038/srep35734",
       "year": 2016,
       "title": "3D texture analysis for classification of second harmonic generation images of human ovarian cancer.",
       "authors": "Wen B, Campbell KR, Tilbury K, Nadiarnykh O, Brewer MA, Patankar M, Singh V, Eliceiri KW, Campagnola PJ",
@@ -579,7 +579,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "27270209",
-      "doi": "10.1016/j.jconrel.2005.10.008",
+      "doi": "10.1038/srep27530",
       "year": 2016,
       "title": "Modulation of oxidative stress and subsequent induction of apoptosis and endoplasmic reticulum stress allows citral to decrease cancer cell proliferation.",
       "authors": "Kapur A, Felder M, Fass L, Kaur J, Czarnecki A, Rathi K, Zeng S, Osowski KK, Howell C, Xiong MP, Whelan RJ, Patankar MS",
@@ -597,7 +597,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "24886523",
-      "doi": "10.1111/j.1365-2567.2007.02660.x",
+      "doi": "10.1186/1476-4598-13-129",
       "year": 2014,
       "title": "MUC16 (CA125): tumor biomarker to cancer therapy, a work in progress.",
       "authors": "Felder M, Kapur A, Gonzalez-Bosquet J, Horibata S, Heintz J, Albrecht R, Fass L, Kaur J, Hu K, Shojaei H, Whelan RJ, Patankar MS",
@@ -687,7 +687,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "21792658",
-      "doi": "10.1200/JCO.2003.05.013",
+      "doi": "10.1007/s00262-011-1072-9",
       "year": 2011,
       "title": "Ab-IL2 fusion proteins mediate NK cell immune synapse formation by polarizing CD25 to the target cell-effector cell interface.",
       "authors": "Gubbels JA, Gadbaw B, Buhtoiarov IN, Horibata S, Kapur AK, Patel D, Hank JA, Gillies SD, Sondel PM, Patankar MS, Connor J",
@@ -723,7 +723,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "20497550",
-      "doi": "10.1158/0008-5472.CAN-05-3851",
+      "doi": "10.1186/1476-4598-9-118",
       "year": 2010,
       "title": "Identification of Siglec-9 as the receptor for MUC16 on human NK cells, B cells, and monocytes.",
       "authors": "Belisle JA, Horibata S, Jennifer GA, Petrie S, Kapur A, André S, Gabius HJ, Rancourt C, Connor J, Paulson JC, Patankar MS",
@@ -732,7 +732,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "20350313",
-      "doi": "10.1002/ijc.24597",
+      "doi": "10.1186/1757-2215-3-8",
       "year": 2010,
       "title": "The detection, treatment, and biology of epithelial ovarian cancer.",
       "authors": "Gubbels JA, Claussen N, Kapur AK, Connor JP, Patankar MS",
@@ -741,7 +741,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "20089172",
-      "doi": "10.1073/pnas.162376099",
+      "doi": "10.1186/1476-4598-9-11",
       "year": 2010,
       "title": "MUC16 provides immune protection by inhibiting synapse formation between NK and ovarian tumor cells.",
       "authors": "Gubbels JA, Felder M, Horibata S, Belisle JA, Kapur A, Holden H, Petrie S, Migneault M, Rancourt C, Connor JP, Patankar MS",
@@ -759,7 +759,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "19538730",
-      "doi": "10.1021/ac025890a",
+      "doi": "10.1186/1757-2215-2-8",
       "year": 2009,
       "title": "Characterization of the tumor marker muc16 (ca125) expressed by murine ovarian tumor cell lines and identification of a panel of cross-reactive monoclonal antibodies.",
       "authors": "Goodell CA, Belisle JA, Gubbels JA, Migneault M, Rancourt C, Connor J, Kunnimalaiyaan M, Kravitz R, Tucker W, Zwick M, Patankar MS",
@@ -777,7 +777,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "19128473",
-      "doi": "10.1093/bib/5.2.150",
+      "doi": "10.1186/1472-6807-9-1",
       "year": 2009,
       "title": "Mesothelin, Stereocilin, and Otoancorin are predicted to have superhelical structures with ARM-type repeats.",
       "authors": "Sathyanarayana BK, Hahn Y, Patankar MS, Pastan I, Lee B",
@@ -804,7 +804,7 @@ var LAB_DATA = {
     },
     {
       "pmid": "17067392",
-      "doi": "10.1006/jmbi.2001.4624",
+      "doi": "10.1186/1476-4598-5-50",
       "year": 2006,
       "title": "Mesothelin-MUC16 binding is a high affinity, N-glycan dependent interaction that facilitates peritoneal metastasis of ovarian tumors.",
       "authors": "Gubbels JA, Belisle J, Onda M, Rancourt C, Migneault M, Ho M, Bera TK, Connor J, Sathyanarayana BK, Lee B, Pastan I, Patankar MS",
