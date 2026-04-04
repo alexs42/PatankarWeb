@@ -11,28 +11,66 @@ Static lab website for Dr. Manish Patankar's group at the University of Wisconsi
 - Static deployment from `site/` with no build step
 - Responsive layouts for desktop, tablet, and mobile
 
-## Quick Start
+## Quick Start (Windows)
 
-### Prerequisites
+### 1. Install Node.js
 
-- Node.js
-- npm
+Download and run the installer from [nodejs.org](https://nodejs.org/). Choose the **LTS** version. During installation, leave all defaults checked (this installs both Node.js and npm).
 
-### Local Development
+To verify it worked, open **Command Prompt** or **PowerShell** and type:
 
-```bash
+```
+node --version
+npm --version
+```
+
+Both should print a version number.
+
+### 2. Get a Text Editor
+
+You need an editor for code files. If you don't already have one, install [Visual Studio Code](https://code.visualstudio.com/) (free). It color-codes HTML/CSS/JS files and catches syntax errors as you type.
+
+### 3. Download This Project
+
+**Option A — Download as ZIP (simplest):**
+
+1. Go to the GitHub repository page
+2. Click the green **Code** button, then **Download ZIP**
+3. Extract the ZIP to a folder on your computer (e.g., `C:\Users\YourName\PatankarWeb`)
+
+**Option B — Clone with Git (if Git is installed):**
+
+```
 git clone https://github.com/alexs42/PatankarWeb.git
 cd PatankarWeb
+```
+
+If you don't have Git, download it from [git-scm.com](https://git-scm.com/download/win) or just use Option A.
+
+### 4. Install Dependencies and Start
+
+Open **Command Prompt** or **PowerShell**, navigate to the project folder, and run:
+
+```
+cd C:\Users\YourName\PatankarWeb
 npm install
 npm start
 ```
 
-Open:
+You should see:
 
-- `http://localhost:4500`
-- `http://localhost:4500/variants`
+```
+Patankar Lab Website running at http://localhost:4500
+```
 
-`npm start` launches the local Express preview server defined in `server.js`. There is no build step, so file edits are reflected on refresh. The `/variants` route exists only in local preview unless you recreate it as a static page.
+### 5. View the Site
+
+Open your browser and go to:
+
+- **http://localhost:4500** — the website (default theme B)
+- **http://localhost:4500/variants** — landing page with links to all 4 design variants
+
+To stop the server, press `Ctrl+C` in the command prompt window.
 
 ## Project Layout
 
@@ -94,40 +132,50 @@ The default theme is set in `site/js/main.js`:
 const DEFAULT_VARIANT = 'B';
 ```
 
+To change it, open `site/js/main.js` in your text editor, find this line near the top, and change `'B'` to `'A'`, `'C'`, or `'D'`.
+
 ## Editing Content
 
-Most routine updates happen in `site/js/data.js`.
+All website content lives in one file: **`site/js/data.js`**. You never need to edit HTML files to update text, add people, change publications, or post news.
 
-That file is a JavaScript object assignment:
+Open `site/js/data.js` in VS Code or any text editor.
+
+The file uses JSON-style syntax inside a JavaScript variable:
 
 ```js
 var LAB_DATA = { ... };
 ```
 
-It is not a pure JSON file, but it uses JSON-style syntax. When editing:
+### Important Syntax Rules
 
-- keep strings in double quotes
-- use commas between items, except after the last item in a list or object
-- if you want to validate with JSONLint, remove the leading `var LAB_DATA =` and the trailing semicolon first
+- Strings must be in **double quotes**: `"like this"`, not `'like this'`
+- Put a **comma** after every item except the last one in a list
+- If the site goes blank after editing, you almost certainly have a missing or extra comma
+
+**To check for errors:** Copy everything between `var LAB_DATA =` and the final `};`, paste it into [jsonlint.com](https://jsonlint.com/), and click Validate.
 
 ### Main Sections in `data.js`
 
-- `labInfo`: lab name, tagline, mission, address, and contact details
-- `researchThemes`: homepage research cards and illustrations
-- `team`: PI, senior members, graduate students, staff, undergraduates, and alumni
-- `collaborators`: external collaborators listed on the People page
-- `publications`: publication entries with PMID, DOI, year, authors, journal, and theme
-- `news`: homepage preview items and the full News page
-- `opportunities`: content for recruiting and open positions
+| Section | Controls |
+|---------|----------|
+| `labInfo` | Lab name, tagline, mission statement, address, contact |
+| `researchThemes` | Research theme cards on the home page |
+| `team` | All lab members organized by role |
+| `collaborators` | External collaborators on the People page |
+| `publications` | Publication list with PubMed/DOI links |
+| `news` | News items on the home page and News page |
+| `opportunities` | Content for the Opportunities page |
 
 Behavior notes:
 
-- publication years are sorted newest first automatically
-- entries within the same publication year stay in the order they appear in `data.js`
-- publication filter buttons are generated from non-empty `theme` values
-- news items render in array order, so keep the newest items first
+- Publications are sorted newest-first by year automatically
+- Entries within the same year stay in the order they appear in `data.js`
+- Publication filter buttons are generated from non-empty `theme` values
+- News items render in array order, so keep the newest items first
 
 ### Adding or Updating a Team Member
+
+Find the appropriate section under `"team"` (e.g., `"graduate"` for grad students) and add an entry like:
 
 ```js
 {
@@ -140,13 +188,14 @@ Behavior notes:
 }
 ```
 
-Photo behavior matters here:
+For photos:
 
-- use a real path like `images/team/jane-smith.jpg` for an actual headshot
-- leave `photo` empty, or point it to a missing file, if you want the generated initials fallback
-- use `images/team/placeholder.png` if you want the bundled generic placeholder image
+1. Get a photo (square, at least 200x200 pixels, JPG or PNG)
+2. Name it in lowercase with hyphens: `jane-smith.jpg`
+3. Copy it into the `site/images/team/` folder
+4. Set the `"photo"` field to `"images/team/jane-smith.jpg"`
 
-Add custom headshots to `site/images/team/`.
+If no photo is available, set `"photo"` to `"images/team/placeholder.png"` or leave it empty — the site will show the person's initials automatically.
 
 ### Adding a Publication
 
@@ -162,12 +211,12 @@ Add custom headshots to `site/images/team/`.
 }
 ```
 
-Suggested workflow:
+Steps:
 
-1. Find the paper on PubMed.
-2. Copy the PMID, DOI, title, authors, journal, and year.
-3. Add the entry to the `publications` array.
-4. Assign a matching theme if you want it to appear in filtered views.
+1. Find the paper on [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
+2. Copy the PMID (number in the URL), DOI, title, authors, and journal
+3. Add the entry to the `publications` array in `data.js`
+4. Set `theme` to one of: `"MUC16 Biology"`, `"Tumor Immunology"`, `"Drug Repurposing"`, `"Diagnostics"`, `"Tumor Microenvironment"`, or `""` (empty)
 
 ### Adding News
 
@@ -180,85 +229,178 @@ Suggested workflow:
 }
 ```
 
-Keep news items ordered newest first.
+Add new entries at the **top** of the news array to keep them newest-first. Leave `"url"` as `""` if there is no link.
+
+### Moving Someone to Alumni
+
+1. Cut their entry from their current section (e.g., `"graduate"`)
+2. Paste it into the `"alumni"` array
+3. Add a `"currentPosition"` field:
+
+```js
+"currentPosition": "Postdoc at Harvard Medical School"
+```
 
 ## Styling
 
-- Shared layout and component styles live in `site/css/main.css`.
-- Breakpoints and small-screen adjustments live in `site/css/responsive.css`.
-- Theme-specific colors and typography live in `site/css/variant-A.css` through `site/css/variant-D.css`.
-- Each theme stylesheet imports its own fonts, so typography changes usually start there.
+- Shared layout and component styles: `site/css/main.css`
+- Mobile/tablet breakpoints: `site/css/responsive.css`
+- Theme colors and fonts: `site/css/variant-A.css` through `variant-D.css`
+- Each theme imports its own Google Fonts at the top of the file
 
-## Visual Regression Screenshots
+### Customizing Colors
 
-This repo includes a screenshot script for all main pages, all four themes, and three viewport sizes. It captures 61 screenshots total: 5 pages × 4 themes × 3 viewports, plus the `/variants` landing page.
+Open the variant CSS file you want to change (e.g., `variant-B.css`) and edit the color variables:
 
-1. Start the preview server with `npm start`.
-2. Make sure Chromium is available at `/usr/bin/chromium-browser`, or update the path in `scripts/test-screenshots.js`.
-3. Run:
-
-```bash
-node scripts/test-screenshots.js
+```css
+--bg-primary: #0B0F14;        /* Page background */
+--text-primary: #E5E7EB;      /* Body text */
+--accent-primary: #3B82F6;     /* Links, buttons, highlights */
+--card-bg: #1F2937;            /* Card backgrounds */
 ```
 
-Artifacts are written to `tests/screenshots/`, including `test-summary.json`.
+## Deployment (Making It Live on the Internet)
 
-## Deployment
+The `site/` folder is the entire website. It is pure HTML/CSS/JS with no build step — you upload it and it works. The `server.js` file is only for local preview and does not get deployed.
 
-The production site is static. Deploy the contents of `site/`; `server.js` is only for local preview and does not need to be deployed. The HTML pages support theme switching through the `?theme=` query parameter on any static host.
+### Option 1: Netlify (Recommended — Easiest)
 
-### Netlify
+[Netlify](https://www.netlify.com/) is free and requires no technical setup.
 
-Drag and drop the `site/` folder into a manual deploy.
+1. Go to [app.netlify.com](https://app.netlify.com/) and sign up with your email or GitHub account
+2. From the dashboard, click **Add new site** then **Deploy manually**
+3. Open your `PatankarWeb` folder in Windows File Explorer
+4. **Drag the `site` folder** (not the whole project — just the `site` folder) onto the Netlify upload area
+5. Wait a few seconds — your site is live at a URL like `https://random-name.netlify.app`
 
-### Cloudflare Pages
+**To use a custom domain** (e.g., `patankarlab.org`):
 
-Connect the repo and set the output directory to `site`.
+1. In Netlify, go to **Site settings** > **Domain management** > **Add custom domain**
+2. Enter your domain name and follow the DNS instructions
+3. Netlify provides free HTTPS automatically
 
-### GitHub Pages
+**To update the site later:** Make your edits to `data.js`, then re-drag the `site` folder to Netlify's deploy area (or connect it to GitHub for automatic updates).
 
-Deploy `site/` with a Pages workflow, or move the published files into `docs/` if you prefer branch-based Pages hosting.
+### Option 2: GitHub Pages (Free, Auto-Updates from GitHub)
 
-### Any Web Server
+If you push changes to GitHub, the site can update automatically.
 
-Copy the contents of `site/` into your web server's public directory.
+1. In the GitHub repository, go to **Settings** > **Pages**
+2. Under "Build and deployment", set Source to **GitHub Actions**
+3. Create a workflow file or use "Static HTML" preset
+4. Set the publish directory to `site/`
 
-```bash
-scp -r site/* user@yourserver.com:/var/www/html/
+Or, rename the `site/` folder to `docs/`, push to GitHub, and set Pages to deploy from the `docs/` folder on the `main` branch.
+
+Note: GitHub Pages requires the repository to be **public** (free) or you need **GitHub Pro** ($4/month) for private repos.
+
+### Option 3: Cloudflare Pages (Free)
+
+1. Go to [pages.cloudflare.com](https://pages.cloudflare.com/) and sign up
+2. Connect your GitHub account and select this repository
+3. Set the build output directory to `site`
+4. Click Deploy — live at `https://project-name.pages.dev`
+
+### Option 4: Open the Files Directly (No Server Needed)
+
+For quick previewing, you can open the HTML files directly in your browser:
+
+1. Navigate to the `site` folder in Windows File Explorer
+2. Double-click `index.html` — it opens in your default browser
+3. To switch themes, add `?theme=A` to the URL in the address bar
+
+This works for viewing, but some features (like the `/variants` landing page) require the local server.
+
+### Option 5: Any Web Hosting Provider
+
+If you have existing web hosting (GoDaddy, Bluehost, DreamHost, university hosting, etc.):
+
+1. Open your hosting provider's file manager or FTP client
+2. Upload the **contents** of the `site/` folder to your web root (usually `public_html/` or `www/`)
+3. That's it — the site is live
+
+For FTP, a free client like [WinSCP](https://winscp.net/) or [FileZilla](https://filezilla-project.org/) works well on Windows.
+
+## Updating the Live Site
+
+After editing `data.js` or other files:
+
+**If using Netlify (manual deploy):** Re-drag the `site/` folder onto the Netlify deploy area.
+
+**If using GitHub Pages or Cloudflare Pages:** Commit and push your changes to GitHub. The site auto-updates in 1-2 minutes.
+
+Using Git from Command Prompt:
+
 ```
+cd C:\Users\YourName\PatankarWeb
+git add -A
+git commit -m "Update lab website content"
+git push
+```
+
+If you downloaded as ZIP (no Git), either:
+- Re-upload the `site/` folder to Netlify manually, or
+- Install Git and connect to the GitHub repo for future pushes
 
 ## Troubleshooting
 
 ### The site renders blank or content is missing
 
-- Check `site/js/data.js` for a syntax error.
-- Open the browser console and look for a failed script or parse error.
+- Open the browser console (`F12` > Console tab) and look for red error messages
+- Check `site/js/data.js` for a syntax error — a missing comma or extra comma is the most common cause
+- Paste your data into [jsonlint.com](https://jsonlint.com/) to find the error (remove `var LAB_DATA =` and trailing `;` first)
 
 ### Images do not appear
 
-- Confirm the path in `data.js` matches the file under `site/images/`.
-- Check filename case carefully.
+- Confirm the filename in `data.js` exactly matches the file in `site/images/team/` (case-sensitive on some hosts)
+- Make sure the image file is actually in the folder, not just referenced
 
 ### Theme switching does not work
 
-- Confirm the URL includes `?theme=A`, `?theme=B`, `?theme=C`, or `?theme=D`.
-- Make sure the matching `site/css/variant-*.css` file exists.
+- Confirm the URL includes `?theme=A`, `?theme=B`, `?theme=C`, or `?theme=D`
+- Make sure the matching `site/css/variant-*.css` file exists
 
 ### `/variants` works locally but not after deployment
 
-- That is expected for the current setup.
-- `/variants` is generated by `server.js` and is not part of the static `site/` output.
+- That is expected. `/variants` is generated by `server.js` and is not part of the static `site/` output
+- After deployment, link directly to `/?theme=A`, `/?theme=B`, etc.
 
-### Changes do not show up locally
+### Changes do not show up after editing
 
-- Refresh the page after saving.
-- If needed, hard refresh with `Ctrl+Shift+R` or `Cmd+Shift+R`.
-- `data.js` is served with cache disabled in local development, so stale data usually points to a save or syntax issue.
+- Hard refresh: `Ctrl+Shift+R` on Windows
+- If using the local server, `data.js` is served with caching disabled, so stale data usually means a save or syntax error
 
-### Screenshot generation fails
+### "npm is not recognized" or "node is not recognized"
 
-- Make sure the preview server is running on `http://localhost:4500`.
-- Confirm the Chromium path in `scripts/test-screenshots.js`.
+- Node.js is not installed or not in your PATH
+- Re-run the [Node.js installer](https://nodejs.org/) and make sure "Add to PATH" is checked
+- Close and reopen Command Prompt after installing
+
+### "EADDRINUSE" error when starting the server
+
+- Another program is using port 4500, or you already have the server running
+- Close other command prompt windows running `npm start`
+- Or change the port: `set PORT=4501 && npm start`
+
+## Visual Regression Screenshots
+
+The screenshot script validates all pages across all variants and viewports. It checks for JavaScript errors, failed network requests, and broken internal links.
+
+1. Install the local preview server dependencies: `npm install`
+2. Start the server: `npm start` (in one command prompt window)
+3. In a second command prompt window, run:
+
+```
+node scripts/test-screenshots.js
+```
+
+This requires Chromium installed. On Windows, update the `executablePath` in `scripts/test-screenshots.js` to point to your Chrome installation, typically:
+
+```js
+executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+```
+
+Results are written to `tests/screenshots/`, including a `test-summary.json` with pass/fail counts.
 
 ## Technical Notes
 
@@ -266,8 +408,9 @@ scp -r site/* user@yourserver.com:/var/www/html/
 - Static HTML, CSS, and vanilla JavaScript in `site/`
 - Express is used only as a local preview server
 - Theme selection is URL-driven and preserved across internal navigation
-- The site respects `prefers-reduced-motion`
+- The site respects `prefers-reduced-motion` for users who disable animations
+- All 91 publication DOIs verified against NCBI PubMed API
 
 ## Credits
 
-Research data was assembled from PubMed, UW-Madison OB/GYN sources, and other public institutional materials. Hero and research-theme illustrations were created with AI-assisted image workflows.
+Research data was assembled from PubMed, UW-Madison OB/GYN sources, and other public institutional materials. Hero and research-theme illustrations were created with AI-assisted image workflows. Built with Claude Code (Anthropic) in April 2026.
