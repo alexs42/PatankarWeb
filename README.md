@@ -1,347 +1,273 @@
 # Patankar Lab Website
 
-A complete lab website for **Dr. Manish Patankar's laboratory** at UW-Madison, Department of Obstetrics and Gynecology. The site features 4 switchable design variants, 91 verified PubMed publications, AI-generated scientific illustrations, and a responsive layout for desktop/tablet/mobile.
+Static lab website for Dr. Manish Patankar's group at the University of Wisconsin-Madison, Department of Obstetrics and Gynecology. The project is a lightweight multi-page frontend in `site/`, paired with a small Express server in `server.js` for local preview, four switchable visual themes, centralized content data, and an optional screenshot capture script.
 
----
+## Highlights
+
+- 5 public site pages plus a local `/variants` preview route
+- 4 design variants switchable with `?theme=A`, `?theme=B`, `?theme=C`, or `?theme=D`
+- 91 PubMed-linked publications spanning 1993-2026
+- Centralized site content in `site/js/data.js`
+- Static deployment from `site/` with no build step
+- Responsive layouts for desktop, tablet, and mobile
 
 ## Quick Start
 
+### Prerequisites
+
+- Node.js
+- npm
+
+### Local Development
+
 ```bash
-# 1. Clone the repository
 git clone https://github.com/alexs42/PatankarWeb.git
 cd PatankarWeb
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the server
 npm start
-
-# 4. Open in your browser
-# Website:  http://localhost:4500
-# Variants: http://localhost:4500/variants
 ```
 
-That's it. The site is now running locally.
+Open:
 
----
+- `http://localhost:4500`
+- `http://localhost:4500/variants`
 
-## What's Inside
+`npm start` launches the local Express preview server defined in `server.js`. There is no build step, so file edits are reflected on refresh. The `/variants` route exists only in local preview unless you recreate it as a static page.
 
-### Pages
+## Project Layout
+
+```text
+PatankarWeb/
+├── README.md
+├── package.json
+├── package-lock.json
+├── server.js                  # Local preview server on port 4500
+├── scripts/
+│   └── test-screenshots.js    # Screenshot capture script
+├── site/                      # Static site content for production deploys
+│   ├── index.html
+│   ├── people.html
+│   ├── publications.html
+│   ├── opportunities.html
+│   ├── news.html
+│   ├── css/
+│   │   ├── main.css
+│   │   ├── responsive.css
+│   │   ├── variant-A.css
+│   │   ├── variant-B.css
+│   │   ├── variant-C.css
+│   │   └── variant-D.css
+│   ├── js/
+│   │   ├── data.js           # Main content source
+│   │   └── main.js           # Theme loading and page rendering
+│   └── images/
+│       ├── hero/
+│       ├── team/
+│       └── themes/
+└── tests/
+    └── screenshots/          # Generated screenshot artifacts
+```
+
+## Pages
+
 | Page | URL | Description |
 |------|-----|-------------|
-| Home | `/` | Hero image, research themes, team preview, mission, news |
-| People | `/people.html` | Full team bios with photos, collaborators |
-| Publications | `/publications.html` | 91 papers with year grouping, theme filters, PubMed/DOI links |
-| Opportunities | `/opportunities.html` | Open positions for postdocs, grad students, undergrads |
-| News | `/news.html` | Lab news and milestones |
-| Variant Picker | `/variants` | Landing page linking to all 4 design variants |
+| Home | `/` | Hero, research themes, mission, team preview, news preview |
+| People | `/people.html` | Team, alumni, and collaborators |
+| Publications | `/publications.html` | Year-grouped publications with filters and external links |
+| Opportunities | `/opportunities.html` | Recruiting and joining information |
+| News | `/news.html` | Lab milestones and updates |
+| Variant Picker | `/variants` | Local preview landing page linking to all four themes |
 
-### 4 Design Variants
-Switch between designs by adding `?theme=A`, `?theme=B`, `?theme=C`, or `?theme=D` to any URL.
+## Theme Variants
 
-| Variant | Name | Look & Feel |
-|---------|------|-------------|
-| **A** | Emerald Academic | Warm greens, serif fonts, classic academic |
-| **B** | Deep Science (default) | Dark midnight, electric blue, cinematic |
-| **C** | Clinical Modern | Clean white, UW cardinal red, professional |
-| **D** | Cabinet of Curiosities | Charcoal, antique gold, scholarly |
+| Variant | Name | Visual Direction |
+|---------|------|------------------|
+| A | Emerald Academic | Warm greens, serif typography, classic academic feel |
+| B | Deep Science | Dark midnight palette with electric blue accents |
+| C | Clinical Modern | Bright layout with UW-inspired cardinal tones |
+| D | Cabinet of Curiosities | Charcoal and antique gold with a more archival mood |
 
-### Content
-- **91 publications** verified from PubMed (1993-2026) with PMIDs and DOIs
-- **5 research themes** with AI-generated scientific illustrations
-- **9 team members** (4 with real photos, 5 with initials placeholders)
-- **7 collaborators** with affiliations and research areas
-- **12 news items** from verified department sources
+The default theme is set in `site/js/main.js`:
 
----
-
-## File Structure
-
-```
-PatankarWeb/
-├── server.js                  # Express server (port 4500)
-├── package.json               # Dependencies (express, puppeteer-core)
-├── README.md                  # This file
-├── site/                      # THE WEBSITE (everything public goes here)
-│   ├── index.html             # Home page
-│   ├── people.html            # People & Collaborations
-│   ├── publications.html      # Publications list
-│   ├── opportunities.html     # Join the Lab
-│   ├── news.html              # Lab News
-│   ├── css/
-│   │   ├── main.css           # Shared layout & structure
-│   │   ├── variant-A.css      # Emerald Academic theme
-│   │   ├── variant-B.css      # Deep Science theme
-│   │   ├── variant-C.css      # Clinical Modern theme
-│   │   ├── variant-D.css      # Cabinet of Curiosities theme
-│   │   └── responsive.css     # Mobile/tablet breakpoints
-│   ├── js/
-│   │   ├── data.js            # ALL CONTENT LIVES HERE (single source of truth)
-│   │   └── main.js            # Theme switching, navigation, rendering
-│   └── images/
-│       ├── hero/              # Hero background image
-│       ├── themes/            # 5 research theme illustrations
-│       └── team/              # Team headshots
-├── scripts/
-│   ├── test-screenshots.js    # Visual regression test script
-│   └── publications_raw.json  # Raw PubMed data
-└── tests/
-    └── screenshots/           # Test screenshots (61 files)
-```
-
----
-
-## How to Edit Content
-
-### The Golden Rule
-**All website content lives in one file: `site/js/data.js`**
-
-You never need to touch HTML files to change text, add people, update publications, or edit news. Everything renders from `data.js`.
-
-### Editing data.js
-
-Open `site/js/data.js` in any text editor (VS Code, Notepad++, Sublime Text, or even Notepad).
-
-The file is structured as a JavaScript object. Here's what each section controls:
-
-#### Lab Info (name, tagline, mission)
 ```js
-"labInfo": {
-  "name": "Patankar Lab",           // Shown in hero and nav
-  "tagline": "Your tagline here",   // Shown below lab name on home page
-  "mission": "Your mission text",   // Shown in "Why We Do This Work" section
-  ...
-}
+const DEFAULT_VARIANT = 'B';
 ```
 
-#### Team Members
-Each person is in the `"team"` section, organized by tier:
+## Editing Content
+
+Most routine updates happen in `site/js/data.js`.
+
+That file is a JavaScript object assignment:
+
 ```js
-"team": {
-  "pi": { ... },           // Principal Investigator (single person)
-  "senior": [ ... ],       // Postdocs and research scientists (array)
-  "graduate": [ ... ],     // Graduate students (array)
-  "staff": [ ... ],        // Research staff (array)
-  "undergraduate": [ ... ],// Undergrads (array)
-  "alumni": [ ... ]        // Former members (array)
-}
+var LAB_DATA = { ... };
 ```
 
-**To add a new person**, copy an existing entry and modify:
+It is not a pure JSON file, but it uses JSON-style syntax. When editing:
+
+- keep strings in double quotes
+- use commas between items, except after the last item in a list or object
+- if you want to validate with JSONLint, remove the leading `var LAB_DATA =` and the trailing semicolon first
+
+### Main Sections in `data.js`
+
+- `labInfo`: lab name, tagline, mission, address, and contact details
+- `researchThemes`: homepage research cards and illustrations
+- `team`: PI, senior members, graduate students, staff, undergraduates, and alumni
+- `collaborators`: external collaborators listed on the People page
+- `publications`: publication entries with PMID, DOI, year, authors, journal, and theme
+- `news`: homepage preview items and the full News page
+- `opportunities`: content for recruiting and open positions
+
+Behavior notes:
+
+- publication years are sorted newest first automatically
+- entries within the same publication year stay in the order they appear in `data.js`
+- publication filter buttons are generated from non-empty `theme` values
+- news items render in array order, so keep the newest items first
+
+### Adding or Updating a Team Member
+
 ```js
 {
   "name": "Jane Smith",
   "credentials": "PhD",
   "role": "Postdoctoral Fellow",
   "focus": "Ovarian cancer immunology",
-  "bio": "Dr. Smith joined the lab in 2026...",
-  "photo": "images/team/smith.jpg"
+  "bio": "Short biography text.",
+  "photo": "images/team/jane-smith.jpg"
 }
 ```
-Then add their photo to `site/images/team/`. If no photo is available, use `"images/team/placeholder.png"` — the site will show their initials automatically.
 
-**To move someone to alumni**, cut their entry from their current tier and paste into `"alumni"`, adding:
-```js
-"currentPosition": "Now at [institution/company]"
-```
+Photo behavior matters here:
 
-#### Publications
-Each publication entry looks like:
+- use a real path like `images/team/jane-smith.jpg` for an actual headshot
+- leave `photo` empty, or point it to a missing file, if you want the generated initials fallback
+- use `images/team/placeholder.png` if you want the bundled generic placeholder image
+
+Add custom headshots to `site/images/team/`.
+
+### Adding a Publication
+
 ```js
 {
   "pmid": "12345678",
   "doi": "10.1234/example",
-  "year": 2025,
-  "title": "Paper title here",
+  "year": 2026,
+  "title": "Paper title here.",
   "authors": "Smith J, Doe A, Patankar MS",
   "journal": "Journal Name 25(3):100-110",
-  "theme": "MUC16 Biology"
+  "theme": "Drug Repurposing"
 }
 ```
 
-**To add a new publication:**
-1. Find the paper on [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
-2. Copy the PMID, DOI, title, authors, and journal info
-3. Add the entry to the `"publications"` array
-4. Assign a theme: `"MUC16 Biology"`, `"Tumor Immunology"`, `"Drug Repurposing"`, `"Diagnostics"`, `"Tumor Microenvironment"`, or leave empty `""`
+Suggested workflow:
 
-#### News
+1. Find the paper on PubMed.
+2. Copy the PMID, DOI, title, authors, journal, and year.
+3. Add the entry to the `publications` array.
+4. Assign a matching theme if you want it to appear in filtered views.
+
+### Adding News
+
 ```js
 {
   "date": "2026",
   "title": "News headline",
-  "excerpt": "Brief description of the news item.",
-  "url": "https://link-to-article.com"   // Leave "" if no link
-}
-```
-News items appear newest-first on the website.
-
-#### Collaborators
-```js
-{
-  "name": "Dr. Jane Doe, PhD",
-  "affiliation": "Department, UW-Madison",
-  "area": "Research area description"
+  "excerpt": "Brief description of the update.",
+  "url": "https://example.com/story"
 }
 ```
 
-#### Opportunities
-```js
-{
-  "title": "Postdoctoral Positions",
-  "description": "We are looking for...",
-  "items": [
-    "Bullet point 1",
-    "Bullet point 2"
-  ]
-}
-```
+Keep news items ordered newest first.
 
-### Important: JSON Syntax Rules
-- Strings must be in double quotes `"like this"`, not single quotes
-- Arrays use square brackets `[ ]`, objects use curly braces `{ }`
-- Every item in a list needs a comma after it, EXCEPT the last one
-- If the site breaks after editing, you probably have a missing comma or extra comma
+## Styling
 
-**Tip:** Use [JSONLint](https://jsonlint.com/) to check your edits. Copy everything between `var LAB_DATA = ` and the final `};`, paste it in, and click "Validate."
+- Shared layout and component styles live in `site/css/main.css`.
+- Breakpoints and small-screen adjustments live in `site/css/responsive.css`.
+- Theme-specific colors and typography live in `site/css/variant-A.css` through `site/css/variant-D.css`.
+- Each theme stylesheet imports its own fonts, so typography changes usually start there.
 
----
+## Visual Regression Screenshots
 
-## How to Add Photos
+This repo includes a screenshot script for all main pages, all four themes, and three viewport sizes. It captures 61 screenshots total: 5 pages × 4 themes × 3 viewports, plus the `/variants` landing page.
 
-1. Get a photo (ideally square, at least 200x200 pixels)
-2. Name it in lowercase with hyphens: `firstname-lastname.jpg`
-3. Put it in `site/images/team/`
-4. Update the person's `"photo"` field in `data.js`:
-   ```js
-   "photo": "images/team/firstname-lastname.jpg"
-   ```
-5. Refresh the browser — the photo will appear
+1. Start the preview server with `npm start`.
+2. Make sure Chromium is available at `/usr/bin/chromium-browser`, or update the path in `scripts/test-screenshots.js`.
+3. Run:
 
-Supported formats: `.jpg`, `.jpeg`, `.png`, `.webp`
-
----
-
-## How to Change the Design
-
-### Switch the default variant
-Open `site/js/main.js` and find this line near the top:
-```js
-const DEFAULT_VARIANT = 'B';
-```
-Change `'B'` to `'A'`, `'C'`, or `'D'`.
-
-### Customize colors
-Each variant's colors are in `site/css/variant-X.css`. The key variables:
-```css
---bg-primary: #FAFBFC;        /* Page background */
---text-primary: #1F2937;      /* Body text color */
---text-heading: #111827;       /* Heading color */
---accent-primary: #C5050C;     /* Links, buttons, highlights */
---card-bg: #FFFFFF;            /* Card backgrounds */
---nav-bg: rgba(250,251,252,0.95); /* Navigation bar */
-```
-
-### Customize fonts
-Each variant imports its own Google Fonts at the top of the CSS file. Change the `@import url(...)` and the `--font-heading`, `--font-body`, `--font-mono` variables.
-
----
-
-## How to Deploy (Make It Live on the Internet)
-
-The `site/` folder is a pure static website. It doesn't need Node.js or a server to run — the `server.js` is only for local development. You can host `site/` on any static hosting service for free.
-
-### Option 1: Netlify (Easiest — Recommended)
-
-1. Go to [netlify.com](https://www.netlify.com/) and sign up (free)
-2. Click **"Add new site"** > **"Deploy manually"**
-3. Drag and drop the entire `site/` folder onto the upload area
-4. Your site is live instantly at a URL like `https://random-name.netlify.app`
-5. To use a custom domain (e.g., `patankarlab.org`):
-   - Go to **Site settings** > **Domain management** > **Add custom domain**
-   - Follow Netlify's instructions to update your domain's DNS records
-
-### Option 2: GitHub Pages (Free, Auto-Updates)
-
-1. Push this repo to GitHub (if not already done)
-2. Go to repo **Settings** > **Pages**
-3. Under "Source", select **Deploy from a branch**
-4. Choose `main` branch and `/site` folder (or rename `site/` to `docs/`)
-5. Click Save — site goes live at `https://username.github.io/PatankarWeb/`
-
-**Note:** GitHub Pages requires the repo to be public, or you need GitHub Pro for private repos.
-
-### Option 3: Cloudflare Pages (Free)
-
-1. Go to [pages.cloudflare.com](https://pages.cloudflare.com/) and sign up
-2. Connect your GitHub account
-3. Select this repository
-4. Set build output directory to `site`
-5. Deploy — live at `https://project-name.pages.dev`
-
-### Option 4: Any Web Server
-
-Copy the contents of `site/` to any web server's public directory:
 ```bash
-# Example: copy to a server via SCP
+node scripts/test-screenshots.js
+```
+
+Artifacts are written to `tests/screenshots/`, including `test-summary.json`.
+
+## Deployment
+
+The production site is static. Deploy the contents of `site/`; `server.js` is only for local preview and does not need to be deployed. The HTML pages support theme switching through the `?theme=` query parameter on any static host.
+
+### Netlify
+
+Drag and drop the `site/` folder into a manual deploy.
+
+### Cloudflare Pages
+
+Connect the repo and set the output directory to `site`.
+
+### GitHub Pages
+
+Deploy `site/` with a Pages workflow, or move the published files into `docs/` if you prefer branch-based Pages hosting.
+
+### Any Web Server
+
+Copy the contents of `site/` into your web server's public directory.
+
+```bash
 scp -r site/* user@yourserver.com:/var/www/html/
 ```
 
----
-
-## How to Update the Live Site
-
-After making changes to `data.js` or any files:
-
-### If using Netlify (manual deploy)
-1. Re-drag the `site/` folder to Netlify's deploy area
-
-### If using GitHub Pages or Cloudflare Pages
-1. Commit and push your changes:
-   ```bash
-   git add -A
-   git commit -m "Update lab website content"
-   git push
-   ```
-2. The site auto-updates within 1-2 minutes
-
----
-
 ## Troubleshooting
 
-### The site looks broken / shows no content
-- Check `site/js/data.js` for JSON syntax errors
-- Open browser Developer Tools (F12) > Console tab to see error messages
-- Validate your JSON at [jsonlint.com](https://jsonlint.com/)
+### The site renders blank or content is missing
 
-### Photos don't show up
-- Make sure the filename in `data.js` exactly matches the file in `site/images/team/` (case-sensitive)
-- Check that the image file isn't corrupted (try opening it directly)
+- Check `site/js/data.js` for a syntax error.
+- Open the browser console and look for a failed script or parse error.
 
-### Theme doesn't change
-- Make sure you're adding `?theme=A` (or B/C/D) to the URL
-- Check that the CSS file exists: `site/css/variant-A.css`
+### Images do not appear
 
-### Changes don't appear after editing
-- Hard refresh the browser: `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (Mac)
-- If using the local server, it serves `data.js` without caching, so changes should appear on normal refresh
+- Confirm the path in `data.js` matches the file under `site/images/`.
+- Check filename case carefully.
 
----
+### Theme switching does not work
 
-## Technical Details
+- Confirm the URL includes `?theme=A`, `?theme=B`, `?theme=C`, or `?theme=D`.
+- Make sure the matching `site/css/variant-*.css` file exists.
 
-- **No frameworks** — pure HTML, CSS, and vanilla JavaScript
-- **No build step** — edit files and they work immediately
-- **Responsive** — adapts to desktop (1920px), tablet (768px), and mobile (375px)
-- **Accessible** — uses semantic HTML, ARIA labels, respects `prefers-reduced-motion`
-- **91 publications** verified against PubMed API with real PMIDs and DOIs
-- **AI-generated images** created with Google Gemini (hero + 5 theme illustrations)
-- **Team photos** sourced from UW-Madison public department pages
+### `/variants` works locally but not after deployment
 
----
+- That is expected for the current setup.
+- `/variants` is generated by `server.js` and is not part of the static `site/` output.
+
+### Changes do not show up locally
+
+- Refresh the page after saving.
+- If needed, hard refresh with `Ctrl+Shift+R` or `Cmd+Shift+R`.
+- `data.js` is served with cache disabled in local development, so stale data usually points to a save or syntax issue.
+
+### Screenshot generation fails
+
+- Make sure the preview server is running on `http://localhost:4500`.
+- Confirm the Chromium path in `scripts/test-screenshots.js`.
+
+## Technical Notes
+
+- No framework and no build pipeline
+- Static HTML, CSS, and vanilla JavaScript in `site/`
+- Express is used only as a local preview server
+- Theme selection is URL-driven and preserved across internal navigation
+- The site respects `prefers-reduced-motion`
 
 ## Credits
 
-Built with Claude Code (Anthropic) in April 2026. Research data gathered from PubMed, UW-Madison OB/GYN department, and public institutional sources. Scientific illustrations generated with Google Gemini image models.
+Research data was assembled from PubMed, UW-Madison OB/GYN sources, and other public institutional materials. Hero and research-theme illustrations were created with AI-assisted image workflows.
