@@ -9,6 +9,7 @@ Static lab website for Dr. Manish Patankar's group at the University of Wisconsi
 - 91 PubMed-linked publications spanning 1993-2026
 - Centralized site content in `site/js/data.js`
 - Static deployment from `site/` with no build step
+- One-command build of a single self-contained HTML file for sharing by email (`npm run build:single`)
 - Responsive layouts for desktop, tablet, and mobile
 
 ## Quick Start (Windows)
@@ -81,6 +82,7 @@ PatankarWeb/
 ├── package-lock.json
 ├── server.js                  # Local preview server on port 4500
 ├── scripts/
+│   ├── build-single-page.js   # Builds dist/patankar-lab-website.html (whole site in one file)
 │   └── test-screenshots.js    # Screenshot capture script
 ├── site/                      # Static site content for production deploys
 │   ├── index.html
@@ -102,6 +104,8 @@ PatankarWeb/
 │       ├── hero/
 │       ├── team/
 │       └── themes/
+├── dist/
+│   └── patankar-lab-website.html  # Single-file preview build (generated, committed for easy download)
 └── tests/
     └── screenshots/          # Generated screenshot artifacts
 ```
@@ -259,6 +263,27 @@ Open the variant CSS file you want to change (e.g., `variant-B.css`) and edit th
 --card-bg: #1F2937;            /* Card backgrounds */
 ```
 
+## Single-File Preview (One HTML File to Email or Download)
+
+For sharing the site with someone who should simply open it, without a server or any setup, the whole website can be packed into **one HTML file**: `dist/patankar-lab-website.html`.
+
+Open the file by double-clicking it. It contains all five pages, all four design variants, the full publication list, and every image. The only thing it fetches from the internet is the Google Fonts stylesheet; without a connection the page falls back to system fonts and is otherwise complete.
+
+How it differs from the regular site:
+
+- The five pages are sections of one document. The navigation bar switches between them, and the address bar shows `#people`, `#publications`, and so on.
+- A small **Design preview** panel in the lower-right corner switches between variants A-D live. It can be hidden with its **Hide** button. Adding `?theme=C` to the file address still selects a variant on load.
+- Images are resized and recompressed during the build, so the file is about 1 MB instead of the 8 MB of original images.
+
+To rebuild the file after editing `site/js/data.js` or anything else in `site/`:
+
+```
+npm install
+npm run build:single
+```
+
+The command prints the output size and a per-image compression table. Image compression uses the optional `sharp` package, which `npm install` fetches automatically; if it is unavailable on a machine, the build still succeeds and simply embeds the original images.
+
 ## Deployment (Making It Live on the Internet)
 
 The `site/` folder is the entire website. It is pure HTML/CSS/JS with no build step — you upload it and it works. The `server.js` file is only for local preview and does not get deployed.
@@ -410,6 +435,7 @@ Results are written to `tests/screenshots/`, including a `test-summary.json` wit
 - Theme selection is URL-driven and preserved across internal navigation
 - The site respects `prefers-reduced-motion` for users who disable animations
 - All 91 publication DOIs verified against NCBI PubMed API
+- `scripts/build-single-page.js` has no required dependencies; `sharp` is optional and only shrinks images
 
 ## Credits
 
