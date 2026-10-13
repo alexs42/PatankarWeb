@@ -4,10 +4,14 @@
   "description": "Lab website for Dr. Manish Patankar, UW-Madison",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:single": "node scripts/build-single-page.js"
   },
   "dependencies": {
     "express": "^4.21.0",
     "puppeteer-core": "^24.40.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.3"
   }
 }

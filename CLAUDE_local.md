@@ -19,6 +19,7 @@
 - **Default variant:** B (Deep Science)
 - **Server:** Express on port 4500, serves static files + `/variants` landing page + no-cache `data.js`
 - **Static deployment:** Only `site/` folder is deployed; `server.js` is local-only
+- **Single-file build:** `npm run build:single` runs `scripts/build-single-page.js`, which folds all five pages, all four variant stylesheets, `data.js`, `main.js`, and every image (recompressed with the optional `sharp` package) into `dist/patankar-lab-website.html`. Pages are switched by URL hash; a floating panel switches variants. The built file is committed so it can be downloaded directly.
 
 ## 4 Design Variants
 
@@ -165,7 +166,10 @@ DEMO/
 │       ├── themes/              ← 5 research theme illustrations (Gemini Flash)
 │       └── team/                ← 4 real photos + 1 SVG placeholder
 ├── scripts/
+│   ├── build-single-page.js     ← Builds the single-file preview
 │   └── test-screenshots.js      ← Hardened visual regression tests
+├── dist/
+│   └── patankar-lab-website.html ← Single-file preview build (~1 MB)
 └── tests/
     └── screenshots/             ← 61 test screenshots + test-summary.json
 ```
@@ -180,6 +184,6 @@ DEMO/
 - [ ] Actual deployment to Netlify/GitHub Pages (needs PI to pick domain + create account)
 - [ ] Additional Veo/AI background videos (if desired)
 - [ ] Gallery photos
-- [ ] Static `/variants` page for production (currently server-only route)
+- [x] Static `/variants` equivalent: the single-file build's floating design switcher covers variant comparison without the server
 - [ ] Full Content Security Policy headers (if deploying with server)
 - [ ] Bios for any additional lab members PI identifies
