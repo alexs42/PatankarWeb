@@ -1,6 +1,22 @@
 # Patankar Lab Website
 
-Static lab website for Dr. Manish Patankar's group at the University of Wisconsin-Madison, Department of Obstetrics and Gynecology. The project is a lightweight multi-page frontend in `site/`, paired with a small Express server in `server.js` for local preview, four switchable visual themes, centralized content data, and an optional screenshot capture script.
+Static lab website for Dr. Manish Patankar's group at the University of Wisconsin-Madison, Department of Obstetrics and Gynecology. The project is a lightweight multi-page frontend in `site/`, paired with a small Express server in `server.js` for local preview, four switchable visual themes, centralized content data, and an optional screenshot capture script. A ready-made copy of the whole site in a single HTML file is included for anyone who just wants to look at it.
+
+## See the Full Website Now
+
+No installation is needed to view the complete site. Choose whichever of these is easiest:
+
+**Option 1: Open the single-file version (recommended for review).** The file `dist/patankar-lab-website.html` is the entire website in one file: all five pages, all four design variants, the full publication list, and every image.
+
+1. On GitHub, open the `dist` folder and click `patankar-lab-website.html`
+2. Click the **Download raw file** button (the download icon at the top right of the file view) and save the file anywhere, such as the Desktop
+3. Double-click the saved file. It opens in your normal browser
+
+Use the navigation bar to move between pages. The **Design preview** panel in the lower-right corner switches between the four design variants live; its **Hide** button tucks it away. The file needs an internet connection only to load the web fonts; everything else is self-contained. The repository is private, so you must be signed in to GitHub with access to it.
+
+**Option 2: Open the site folder directly.** Download the project as a ZIP (green **Code** button, then **Download ZIP**), extract it, and double-click `site/index.html`. This shows the same site as separate pages. Add `?theme=A`, `?theme=C`, or `?theme=D` to the address bar to try the other designs.
+
+**Option 3: Run the local preview server.** Follow the Quick Start below and open `http://localhost:4500/variants` for a landing page that links to all four designs. This is the setup for editing content, not just viewing it.
 
 ## Highlights
 
@@ -9,7 +25,7 @@ Static lab website for Dr. Manish Patankar's group at the University of Wisconsi
 - 91 PubMed-linked publications spanning 1993-2026
 - Centralized site content in `site/js/data.js`
 - Static deployment from `site/` with no build step
-- One-command build of a single self-contained HTML file for sharing by email (`npm run build:single`)
+- The whole site in one shareable HTML file, `dist/patankar-lab-website.html`, rebuilt with `npm run build:single`
 - Responsive layouts for desktop, tablet, and mobile
 
 ## Quick Start (Windows)
@@ -265,7 +281,7 @@ Open the variant CSS file you want to change (e.g., `variant-B.css`) and edit th
 
 ## Single-File Preview (One HTML File to Email or Download)
 
-For sharing the site with someone who should simply open it, without a server or any setup, the whole website can be packed into **one HTML file**: `dist/patankar-lab-website.html`.
+For sharing the site with someone who should simply open it, without a server or any setup, the whole website is packed into **one HTML file**: `dist/patankar-lab-website.html`. The section *See the Full Website Now* at the top of this README explains how to download and open it.
 
 Open the file by double-clicking it. It contains all five pages, all four design variants, the full publication list, and every image. The only thing it fetches from the internet is the Google Fonts stylesheet; without a connection the page falls back to system fonts and is otherwise complete.
 
